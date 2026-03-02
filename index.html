@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description"
+        content="ALPHA_NS_UI - 15 UI Node Variant Manifest showcasing neon-themed kinetic, geometric & structural UI modules by N Satish Kumar." />
+    <meta name="author" content="N Satish Kumar" />
+    <title>ALPHA_NS_UI // 15 Variant Node Manifest with Code Cards</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;700;900&family=Montserrat:wght@300;600&display=swap"
+        rel="stylesheet" />
+    <link rel="icon"
+        href="https://image2url.com/r2/default/images/1772305406119-80e0ffb7-52e3-467e-8243-7e0feaab68bc.jpeg" />
+    <style>
+        /* VARIABLES */
+        :root {
+            --cyan: #80e0ff;
+            --pink: #ff66cc;
+            --purple: #bb00ff;
+            --gold: #d4af37;
+            --bg-gradient-start: #0f2027;
+            --bg-gradient-mid: #203a43;
+            --bg-gradient-end: #2c5364;
+            --text-main: #d4af37;
+            --text-secondary: #a0d6ff;
+        }
+
+        /* BACKGROUND ANIMATION */
+        @keyframes bgMove {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* Reset & Base */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html,
+        body {
+            height: 100%;
+            font-family: 'Space Grotesk', sans-serif;
+            background: linear-gradient(120deg, var(--bg-gradient-start), var(--bg-gradient-mid), var(--bg-gradient-end));
+            background-size: 400% 400%;
+            animation: bgMove 15s ease infinite;
+            color: var(--text-main);
+            scroll-behavior: smooth;
+        }
+
+        body {
+            padding: 0;
+            margin: 0;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* TOP NAV BAR */
+        nav.top-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 72px;
+            background: rgba(8, 12, 25, 0.9);
+            backdrop-filter: blur(20px);
+            border-bottom: 2px solid rgba(128, 224, 255, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+            z-index: 1000;
+        }
+
+        nav.top-nav .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+        }
+
+        nav.top-nav .logo-container img {
+            height: 48px;
+            width: 48px;
+            border-radius: 12px;
+            box-shadow: 0 0 20px rgba(128, 224, 255, 0.5);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        nav.top-nav .logo-container img:hover {
+            transform: rotate(10deg) scale(1.1);
+            box-shadow: 0 0 30px var(--cyan);
+        }
+
+        nav.top-nav .brand-text {
+            font-weight: 900;
+            font-size: 24px;
+            color: var(--cyan);
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px rgba(128, 224, 255, 0.5);
+        }
+
+        nav.top-nav .nav-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        nav.top-nav button {
+            padding: 10px 25px;
+            font-weight: 700;
+            font-size: 13px;
+            letter-spacing: 1px;
+            border: 1px solid var(--cyan);
+            color: var(--cyan);
+            background: rgba(128, 224, 255, 0.1);
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+        }
+
+        nav.top-nav button:hover {
+            background: var(--cyan);
+            color: #000;
+            box-shadow: 0 0 20px var(--cyan);
+        }
+
+        /* PAGE HEADER */
+        header.page-hero {
+            margin-top: 120px;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        header.page-hero h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            color: var(--cyan);
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            margin-bottom: 15px;
+            text-shadow: 0 0 20px rgba(128, 224, 255, 0.4);
+        }
+
+        header.page-hero h1 span {
+            color: var(--pink);
+        }
+
+        header.page-hero p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+            opacity: 0.8;
+        }
+
+        /* MAIN CONTENT */
+        main {
+            padding: 60px 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 60px;
+        }
+
+        /* Each node card pair container */
+        .node-pair {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            background: rgba(15, 32, 39, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 40px;
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+            margin-bottom: 20px;
+            /* Added margin */
+        }
+
+        .node-pair:hover {
+            border-color: rgba(128, 224, 255, 0.4);
+            transform: translateY(-5px);
+        }
+
+        /* Left card: Node title / List Preview */
+        .node-card {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 16px;
+            padding: 30px;
+            border: 1px solid rgba(255, 102, 204, 0.2);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .node-card h3 {
+            font-size: 1.4rem;
+            color: var(--pink);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .node-card h3::before {
+            content: "";
+            width: 8px;
+            height: 24px;
+            background: var(--pink);
+            display: inline-block;
+            border-radius: 4px;
+            box-shadow: 0 0 10px var(--pink);
+        }
+
+        /* List Styling inside Card */
+        .preview-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .preview-item {
+            padding: 12px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            border: 1px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        /* ------------------------------------------------ */
+        /* ANIMATION TYPES */
+        /* ------------------------------------------------ */
+
+        /* 1. FLOATING ANIMATION */
+        .float-list .preview-item {
+            animation: floatItem 3s ease-in-out infinite;
+        }
+
+        .float-list .preview-item:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .float-list .preview-item:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes floatItem {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-8px);
+                background: rgba(128, 224, 255, 0.1);
+                border-color: rgba(128, 224, 255, 0.3);
+            }
+        }
+
+        /* 2. WAVING ANIMATION */
+        .wave-list .preview-item {
+            transform-origin: left center;
+            animation: waveItem 4s ease-in-out infinite;
+        }
+
+        .wave-list .preview-item:nth-child(2) {
+            animation-delay: 0.3s;
+        }
+
+        .wave-list .preview-item:nth-child(3) {
+            animation-delay: 0.6s;
+        }
+
+        @keyframes waveItem {
+
+            0%,
+            100% {
+                transform: rotate(0deg);
+            }
+
+            25% {
+                transform: rotate(1deg) translateX(5px);
+            }
+
+            75% {
+                transform: rotate(-1deg) translateX(-2px);
+            }
+        }
+
+        /* 3. GLOW PULSE */
+        .glow-list .preview-item:hover {
+            background: rgba(187, 0, 255, 0.15);
+            border-color: var(--purple);
+            box-shadow: 0 0 15px rgba(187, 0, 255, 0.3);
+            color: #fff;
+            transform: translateX(10px);
+        }
+
+        /* 4. NEON SLIDE */
+        .slide-list .preview-item {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slide-list .preview-item::after {
+            content: "";
+            position: absolute;
+            left: -100%;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(128, 224, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .slide-list .preview-item:hover::after {
+            left: 100%;
+        }
+
+        /* 5. ELASTIC BOUNCE */
+        .elastic-list .preview-item:hover {
+            animation: elastic 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55) both;
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--cyan);
+            color: var(--cyan);
+        }
+
+        @keyframes elastic {
+            0% {
+                transform: scale(1);
+            }
+
+            30% {
+                transform: scale(1.05, 0.95);
+            }
+
+            50% {
+                transform: scale(0.95, 1.05);
+            }
+
+            70% {
+                transform: scale(1.02, 0.98);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        /* 6. 3D FLIP */
+        .flip-list {
+            perspective: 1000px;
+        }
+
+        .flip-list .preview-item {
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            backface-visibility: hidden;
+        }
+
+        .flip-list .preview-item:hover {
+            transform: rotateX(180deg);
+            background: var(--pink);
+            color: #000;
+        }
+
+        /* 7. RGB GLITCH */
+        .glitch-list .preview-item:hover {
+            text-shadow: 2px 0 #ff0000, -2px 0 #00ff00;
+            animation: glitch-anim 0.2s infinite;
+            border-color: #ff0000;
+        }
+
+        @keyframes glitch-anim {
+            0% {
+                transform: translate(0);
+            }
+
+            20% {
+                transform: translate(-2px, 2px);
+            }
+
+            40% {
+                transform: translate(-2px, -2px);
+            }
+
+            60% {
+                transform: translate(2px, 2px);
+            }
+
+            80% {
+                transform: translate(2px, -2px);
+            }
+
+            100% {
+                transform: translate(0);
+            }
+        }
+
+        /* 8. MAGNETIC PULL */
+        .magnetic-list .preview-item:hover {
+            transform: scale(1.1) translateX(15px);
+            background: rgba(128, 224, 255, 0.2);
+            box-shadow: -10px 0 20px var(--cyan);
+            border-left: 4px solid var(--cyan);
+        }
+
+        /* Right card: Code block */
+        .code-card {
+            background: #050a10;
+            border-radius: 16px;
+            padding: 25px;
+            border: 1px solid rgba(128, 224, 255, 0.2);
+            color: #a0d6ff;
+            font-family: 'Fira Code', 'Courier New', monospace;
+            font-size: 0.9rem;
+            position: relative;
+            white-space: pre-wrap;
+            line-height: 1.6;
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(128, 224, 255, 0.1);
+            border: 1px solid var(--cyan);
+            color: var(--cyan);
+            padding: 5px 12px;
+            border-radius: 4px;
+            font-size: 11px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .copy-btn:hover {
+            background: var(--cyan);
+            color: #000;
+        }
+
+        /* FOOTER */
+        footer {
+            padding: 40px;
+            text-align: center;
+            color: var(--text-secondary);
+            opacity: 0.6;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .node-pair {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="top-nav">
+        <div class="logo-container">
+            <img src="https://image2url.com/r2/default/images/1772305406119-80e0ffb7-52e3-467e-8243-7e0feaab68bc.jpeg"
+                alt="Logo" />
+            <div class="brand-text">ALPHA_NS_UI</div>
+        </div>
+        <div class="nav-buttons">
+            <button id="about-btn">About</button>
+            <button id="help-btn">Help</button>
+        </div>
+    </nav>
+
+    <header class="page-hero">
+        <h1>Dynamic<span> List</span> Styles</h1>
+        <p>Premium animated list modules with fluid kinetic motion and neon aesthetics.</p>
+    </header>
+
+    <main>
+
+        <!-- 01 FLOATING LIST -->
+        <div class="node-pair">
+            <div class="node-card float-list">
+                <h3>01_Floating_Flow</h3>
+                <ul class="preview-list">
+                    <li class="preview-item">✦ Kinetic Data Stream A</li>
+                    <li class="preview-item">✦ Kinetic Data Stream B</li>
+                    <li class="preview-item">✦ Kinetic Data Stream C</li>
+                </ul>
+            </div>
+            <pre class="code-card">
+/* CSS Floating Animation */
+.list-item {
+  animation: float 3s ease-in-out infinite;
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+<button class="copy-btn" onclick="copyCode(this)">COPY</button></pre>
+        </div>
+
+        <!-- 02 WAVING LIST -->
+        <div class="node-pair">
+            <div class="node-card wave-list">
+                <h3>02_Wave_Motion</h3>
+                <ul class="preview-list">
+                    <li class="preview-item">≋ Seismic Frequency 01</li>
+                    <li class="preview-item">≋ Seismic Frequency 02</li>
+                    <li class="preview-item">≋ Seismic Frequency 03</li>
+                </ul>
+            </div>
+            <pre class="code-card">
+/* CSS Waving Animation */
+.list-item {
+  animation: wave 4s ease-in-out infinite;
+}
+@keyframes wave {
+  25% { transform: rotate(1deg) translateX(5px); }
+  75% { transform: rotate(-1deg) translateX(-2px); }
+}
+<button class="copy-btn" onclick="copyCode(this)">COPY</button></pre>
+        </div>
+
+        <!-- 03 GLOW PULSE -->
+        <div class="node-pair">
+            <div class="node-card glow-list">
+                <h3>03_Neon_Glow_Shift</h3>
+                <ul class="preview-list">
+                    <li class="preview-item">⚡ Plasma Core Module</li>
+                    <li class="preview-item">⚡ Fusion Grid Alpha</li>
+                    <li class="preview-item">⚡ Quantum Relay Node</li>
+                </ul>
+            </div>
+            <pre class="code-card">
+/* CSS Hover Glow Shift */
+.list-item:hover {
+  background: rgba(187,0,255,0.1);
+  border-color: #bb00ff;
+  box-shadow: 0 0 15px #bb00ff44;
+  transform: translateX(10px);
+}
+<button class="copy-btn" onclick="copyCode(this)">COPY</button></pre>
+        </div>
+
+        <!-- 04 SLIDE GLOW -->
+        <div class="node-pair">
+            <div class="node-card slide-list">
+                <h3>04_Velocity_Slide</h3>
+                <ul class="preview-list">
+                    <li class="preview-item">▶ Signal Protocol X</li>
+                    <li class="preview-item">▶ Signal Protocol Y</li>
+                    <li class="preview-item">▶ Signal Protocol Z</li>
+                </ul>
+            </div>
+            <pre class="code-card">
+/* CSS Velocity Slide */
+.list-item { overflow: hidden; }
+.list-item::after {
+  content: "";
+  position: absolute;
+  left: -100%;
+  background: linear-gradient(90deg, 
+    transparent, #80e0ff33, transparent);
+}
+.list-item:hover::after { left: 100%; }
+<button class="copy-btn" onclick="copyCode(this)">COPY</button></pre>
+        </div>
+
+        <!-- 05 ELASTIC BOUNCE -->
+        <div class="node-pair">
+            <div class="node-card elastic-list">
+                <h3>05_Elastic_Overshoot</h3>
+                <ul class="preview-list">
+                    <li class="preview-item">⚛ Molecular Bound A</li>
+                    <li class="preview-item">⚛ Molecular Bound B</li>
+                    <li class="preview-item">⚛ Molecular Bound C</li>
+                </ul>
+            </div>
+            <pre class="code-card">
+/* CSS Elastic Bounce */
+.list-item:hover {
+  animation: elastic 0.6s 
+    cubic-bezier(0.68, -0.55, 0.265, 1.55) both;
+}
+@keyframes elastic {
+  0% { transform: scale(1); }
+  30% { transform: scale(1.05, 0.95); }
+  100% { transform: scale(1); }
+}
+<button class="copy-btn" onclick="copyCode(this)">COPY</button></pre>
+        </div>
+
+        <!-- 06 3D FLIP -->
+        <div class="node-pair">
+            <div class="node-card flip-list">
+                <h3>06_Perspective_Flip</h3>
+                <ul class="preview-list">
+                    <li class="preview-item">🧊 Dimension Shift 01</li>
+                    <li class="preview-item">🧊 Dimension Shift 02</li>
+                    <li class="preview-item">🧊 Dimension Shift 03</li>
+                </ul>
+            </div>
+            <pre class="code-card">
+/* CSS 3D Flip */
+.list-container { perspective: 1000px; }
+.list-item:hover {
+  transform: rotateX(180deg);
+  background: #ff66cc;
+  color: #000;
+}
+<button class="copy-btn" onclick="copyCode(this)">COPY</button></pre>
+        </div>
+
+        <!-- 07 RGB GLITCH -->
+        <div class="node-pair">
+            <div class="node-card glitch-list">
+                <h3>07_Cyber_Glitch</h3>
+                <ul class="preview-list">
+                    <li class="preview-item">☣ Neural Spike [ERR]</li>
+                    <li class="preview-item">☣ Neural Spike [OVR]</li>
+                    <li class="preview-item">☣ Neural Spike [FLT]</li>
+                </ul>
+            </div>
+            <pre class="code-card">
+/* CSS RGB Glitch */
+.list-item:hover {
+  text-shadow: 2px 0 red, -2px 0 green;
+  animation: glitch 0.2s infinite;
+}
+@keyframes glitch {
+  20% { transform: translate(-2px, 2px); }
+  80% { transform: translate(2px, -2px); }
+}
+<button class="copy-btn" onclick="copyCode(this)">COPY</button></pre>
+        </div>
+
+        <!-- 08 MAGNETIC PULL -->
+        <div class="node-pair">
+            <div class="node-card magnetic-list">
+                <h3>08_Flux_Magnetism</h3>
+                <ul class="preview-list">
+                    <li class="preview-item">➰ Gravity Well Alpha</li>
+                    <li class="preview-item">➰ Gravity Well Beta</li>
+                    <li class="preview-item">➰ Gravity Well Gamma</li>
+                </ul>
+            </div>
+            <pre class="code-card">
+/* CSS Magnetic Pull */
+.list-item:hover {
+  transform: scale(1.1) translateX(15px);
+  background: rgba(128,224,255,0.2);
+  box-shadow: -10px 0 20px #80e0ff;
+  border-left: 4px solid #80e0ff;
+}
+<button class="copy-btn" onclick="copyCode(this)">COPY</button></pre>
+        </div>
+
+    </main>
+
+    <footer>
+        ALPHA_NS_UI &bull; 2026 &bull; N Satish Kumar
+    </footer>
+
+    <script>
+        function copyCode(button) {
+            const pre = button.parentElement;
+            const code = pre.childNodes[0].nodeValue.trim();
+            navigator.clipboard.writeText(code).then(() => {
+                const original = button.textContent;
+                button.textContent = 'COPIED';
+                button.style.background = '#80e0ff';
+                button.style.color = '#000';
+                setTimeout(() => {
+                    button.textContent = original;
+                    button.style.background = 'rgba(128, 224, 255, 0.1)';
+                    button.style.color = '#80e0ff';
+                }, 1500);
+            });
+        }
+
+        document.getElementById('about-btn').onclick = () => alert("ALPHA_NS_UI: Premium List Manifest");
+        document.getElementById('help-btn').onclick = () => alert("Hover over lists to see interactive animations!");
+    </script>
+</body>
+
+</html>
